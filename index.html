@@ -1,0 +1,318 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APEX AI - Modern Assistant</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">A</div>
+            <h2>APEX <span>AI</span></h2>
+        </div>
+
+        
+<button class="new-chat" onclick="newChat()">
+    <span>＋</span> New Chat
+</button>
+
+<div class="history-section">
+    <h3>Recent Chats</h3>
+    <div class="chat-search-box">
+    <span>🔍</span>
+    <input
+        type="text"
+        id="chat-search"
+        placeholder="Search your chats..."
+        autocomplete="off"
+    >
+</div>
+    <div id="chat-history-list"></div>
+</div>
+
+<!-- CHAT FOLDERS -->
+<div class="folders-section">
+
+    <div class="folders-header">
+        <h3>📁 My Folders</h3>
+
+        <button onclick="createFolder()" title="Create Folder">
+            ＋
+        </button>
+    </div>
+
+    <div id="folder-list"></div>
+
+</div>
+
+
+
+        <div class="menu">
+            <p class="menu-title">MENU</p>
+            <a class="active" href="#">⌂ Dashboard</a>
+            <a href="#">✦ AI Assistant</a>
+            <a href="#">◷ Chat History</a>
+           <a href="#" onclick="showSettingsPanel(); return false;">⚙ Settings</a>
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="profile" onclick="openProfile()" style="cursor:pointer;">
+                <div class="avatar">A</div>
+                <div>
+                    <h4>APEX User</h4>
+                    <p>Free Plan</p>
+                </div>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+       
+<header class="topbar">
+
+    <button class="mobile-menu" onclick="toggleSidebar()">☰</button>
+
+    <div class="topbar-brand">
+
+        <div class="topbar-logo">
+            <div class="topbar-logo-ring"></div>
+            <div class="topbar-logo-inner">A</div>
+        </div>
+
+        <div class="topbar-brand-info">
+            <h2>APEX <span>AI</span></h2>
+
+            <div class="topbar-status">
+                <span class="online-dot"></span>
+                <span>AI Assistant Online</span>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="topbar-actions">
+        <div class="topbar-version">VERSION 1.0</div>
+
+        <button class="theme-btn" onclick="toggleTheme()" title="Change Theme">
+            ◐
+        </button>
+    </div>
+
+</header>
+
+
+        <section class="chat-area" id="chat-area">
+
+            <div class="welcome" id="welcome">
+                <!-- APEX AI ROBOT ASSISTANT -->
+<div class="apex-robot-entry" id="apex-robot-entry">
+
+    <div class="robot-greeting" id="robot-greeting">
+        <span id="robot-greeting-text">
+            Hello! I am APEX AI.
+        </span>
+    </div>
+
+    <div class="apex-robot">
+        <div class="robot-aura"></div>
+        <div class="robot-particles">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+</div>
+
+        <div class="robot-head">
+            <div class="robot-antenna"></div>
+            <div class="robot-eyes">
+                <span></span>
+                <span></span>
+            </div>
+            <div class="robot-mouth" id="robot-mouth"></div>
+        </div>
+
+        <div class="robot-body">
+            <div class="robot-core"></div>
+        </div>
+        <!-- ROBOT HOLOGRAPHIC ENERGY RING -->
+<div class="robot-energy-ring"></div>
+
+        <div class="robot-arm left"></div>
+        <div class="robot-arm right"></div>
+    </div>
+
+</div>
+
+                <div class="welcome-icon">✦</div>
+
+                <h1>Welcome to <span>APEX AI</span></h1>
+
+                <p>
+                    Your intelligent AI assistant.
+                    Ask anything and explore new possibilities.
+                </p>
+
+                <div class="suggestions">
+
+                    <button onclick="suggestMessage('Explain Artificial Intelligence')">
+                        <span>✦</span>
+                        <strong>Learn Something</strong>
+                        <small>Explore new knowledge</small>
+                    </button>
+
+                    <button onclick="suggestMessage('Write a creative story')">
+                        <span>✎</span>
+                        <strong>Creative Writing</strong>
+                        <small>Create something amazing</small>
+                    </button>
+
+                    <button onclick="suggestMessage('Help me write JavaScript code')">
+                        <span>⌘</span>
+                        <strong>Write Code</strong>
+                        <small>Build your next project</small>
+                    </button>
+
+                    <button onclick="suggestMessage('Give me some useful ideas')">
+                        <span>◎</span>
+                        <strong>Get Ideas</strong>
+                        <small>Discover new possibilities</small>
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- INPUT -->
+        <div class="input-section">
+
+            <div class="input-box">
+
+                <textarea
+                    id="user-input"
+                    placeholder="Message APEX AI..."
+                    rows="1">
+                </textarea>
+
+                <button id="send-btn" onclick="sendMessage()">
+    ➤
+</button>
+
+<button id="stop-btn" onclick="stopGenerating()" style="display: none;">
+    ■
+</button>
+
+            </div>
+            <button class="export-btn" onclick="exportChat()">
+    📥 Export Chat
+</button>
+
+            <p class="disclaimer">
+                APEX AI can make mistakes. Verify important information.
+            </p>
+
+        </div>
+
+    </main>
+
+</div>
+
+<div class="profile-modal" id="profile-modal">
+    <div class="profile-card">
+        <button class="close-profile" onclick="closeProfile()">×</button>
+
+        <div class="profile-avatar" id="profile-avatar">A</div>
+
+        <h2 id="profile-name">APEX User</h2>
+        <p>Free Plan · Active</p>
+
+        <button onclick="changeProfileName()">✏️ Change Name</button>
+        <button onclick="closeProfile()">Close</button>
+    </div>
+</div>
+
+<!-- SETTINGS MODAL -->
+<div class="settings-modal" id="settings-modal">
+    <div class="settings-card">
+
+        <button class="settings-close" onclick="closeSettings()">×</button>
+
+        <h2>⚙ APEX AI Settings</h2>
+        <p class="settings-subtitle">Customize your experience</p>
+
+        <div class="settings-option">
+            <h3>👤 Profile</h3>
+            <p>Manage your account name</p>
+            <button onclick="openSettings()">Change Name</button>
+        </div>
+        <!-- LANGUAGE SETTINGS -->
+<div class="settings-option language-option">
+
+    <h3>🌐 Language</h3>
+    <p>Choose your preferred interface language</p>
+
+    <select id="language-select" onchange="changeLanguage(this.value)">
+        <option value="en">🇬🇧 English</option>
+        <option value="hi">🇮🇳 हिंदी</option>
+        <option value="bn">🇮🇳 বাংলা</option>
+        <option value="mr">🇮🇳 मराठी</option>
+        <option value="ta">🇮🇳 தமிழ்</option>
+        <option value="te">🇮🇳 తెలుగు</option>
+    </select>
+
+</div>
+
+        <div class="settings-option">
+            <h3>🎨 Appearance</h3>
+            <p>Switch between Light and Dark Mode</p>
+            <button onclick="toggleTheme()">Change Theme</button>
+        </div>
+
+        <div class="settings-option">
+            <h3>💬 Chat Management</h3>
+            <p>Clear all saved conversations</p>
+            <button onclick="clearAllChats()">Clear Chat History</button>
+        </div>
+
+        <div class="settings-option">
+            <h3>ℹ About</h3>
+            <p>APEX AI — Your Intelligent AI Assistant</p>
+            <small>Version 1.0</small>
+        </div>
+
+    </div>
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
+<!-- PRISM LANGUAGE SUPPORT -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-clike.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-java.min.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
