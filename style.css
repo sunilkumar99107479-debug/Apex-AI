@@ -9053,3 +9053,43 @@ body.light-theme .language-option select option {
         flex-shrink: 0;
     }
 }
+/* APEX AI - MOBILE SCROLL FIX V2 */
+
+@media screen and (max-width: 768px) {
+
+    html,
+    body {
+        height: 100%;
+        min-height: 100%;
+        overflow: hidden;
+    }
+
+    .app {
+        height: 100dvh;
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    .main {
+        height: 100%;
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    .chat-area {
+        display: block;
+        flex: 1 1 0;
+        min-height: 0;
+        height: 0;
+        overflow-y: scroll;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-y: contain;
+    }
+
+    .welcome {
+        width: 100%;
+        margin: 0 auto;
+        padding: 25px 0 50px;
+        flex-shrink: 0;
+    }
+}
