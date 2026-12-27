@@ -9023,3 +9023,33 @@ body.light-theme .language-option select option {
     background: white;
     color: #4c1d95;
 }
+/* APEX AI - MOBILE WELCOME SCROLL FIX */
+
+@media (max-width: 768px) {
+
+    .app {
+        height: 100vh;
+        height: 100dvh;
+        min-height: 0;
+    }
+
+    .main {
+        height: 100vh;
+        height: 100dvh;
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    .chat-area {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-y: auto;
+    }
+
+    .welcome {
+        margin: 0 auto;
+        flex-shrink: 0;
+    }
+}
